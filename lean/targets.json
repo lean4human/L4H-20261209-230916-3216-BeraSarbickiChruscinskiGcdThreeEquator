@@ -24,6 +24,30 @@
           "value": "该猜想预测 gcd=3 Fourier 子空间等模赤道上的正性优化阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypotheses force positive dimension, nonzero coefficients and a positive denominator. Positivity of tau gives the admissible parameter zero.",
+        "correspondence": {
+          "conclusion": "The claim is that the real expression in Eq. (13) belongs to the admissible set and bounds it from above.",
+          "correspondence": "The quantifiers, hypotheses and real threshold in wishpool_target_prop match the universal equality in the frozen original statement and the paper.",
+          "definitions": "The target uses the shift of Eq. (5), diagonal projection of Eq. (4), Hadamard product of Eq. (6), and normalized Fourier vectors of Eqs. (10)–(11).",
+          "hypotheses": "The natural indices satisfy 1 ≤ k < n and gcd(n,k) = 3. Both complex coefficients satisfy the normalization and equal-modulus conditions.",
+          "reviewer": "site-review-L4MGPmHm1iCCefnQxW0Z-dWgCjelLFZ6rThLKzn3jiE",
+          "scope": "The target covers Eq. (13) and its repeat Eq. (36). The interval assertion and pole formula have separate coordinates in both conjectures.",
+          "source_statement": "The frozen README reproduces the equal-modulus branch of Conjecture 2, Eq. (13), with the definitions in Section I of arXiv:2309.09621v1."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines its maps, cone-preservation predicate and greatest-element predicate locally.",
+        "domains": "Natural dimensions and shift counts index complex square matrices, normalized complex coefficient pairs and a real optimization variable.",
+        "evidence": {
+          "audit_sha256": "56a4daf2a6ea51204f33003b4531322042362f4b14ab9970875f2a214b7f0a78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "18c8392c6f3d2c48796d36d02656acb55671b48371292b4fd935121d52ebe070"
+        },
+        "nonvacuity": "The family includes n = 6, k = 3 and alpha = beta = 1/√2. The asserted parameter in that instance is 15/4.",
+        "preparer": "site-publication-4ae5c6775f174d5f818d5126245f01d494bcb55f",
+        "reviewer": "site-review-L4MGPmHm1iCCefnQxW0Z-dWgCjelLFZ6rThLKzn3jiE",
+        "source_sha256": "958b0de829cfb4d03aec8e649f1eab448791140816641804a0f5a093fdd4c553",
+        "target_digest": "255c45365bb0d58df46269838c2ad1425ee2db8e68cf5a9913f65f135bea2902"
+      },
       "source": {
         "authors": [
           "Anindita Bera",
@@ -36,7 +60,7 @@
         "revision": "4ae5c6775f174d5f818d5126245f01d494bcb55f",
         "sha256": "958b0de829cfb4d03aec8e649f1eab448791140816641804a0f5a093fdd4c553"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "255c45365bb0d58df46269838c2ad1425ee2db8e68cf5a9913f65f135bea2902"
     }
   }

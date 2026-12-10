@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequalities entail n > 0, making NeZero redundant on the source domain.",
+      "clause": "natural-dimensions-and-gcd",
+      "conclusion": "Every pair in this range has the same equality obligation for its normalized equator vectors.",
+      "definitions": "Nat.gcd computes the natural-number greatest common divisor of the dimension and shift count.",
+      "dependencies": "Mathlib natural-number operations encode the range directly and Fin n uses the nonzero dimension for cyclic indexing.",
+      "hypotheses": "The paper imposes 1 ≤ k < n in the map definition and specializes gcd(n,k) to three in Conjecture 2.",
+      "nonvacuity": "The concrete pair n = 6 and k = 3 satisfies the bounds and gcd condition.",
+      "quantifiers": "The dimension n and shift count k are universally quantified before the coefficients are chosen.",
+      "scope_and_credit": "The range is stated in §I immediately before Eq. (3), and the gcd-three specialization is stated in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift wraps the last index to zero and the sum includes endpoints 1 and k.",
+      "clause": "diagonal-projection-and-cyclic-shift",
+      "conclusion": "At X the map sums the scaled diagonal of X and the projected conjugations for shifts 1 through k, then subtracts X.",
+      "definitions": "The diagonal composition retains the diagonal entries. The cyclic shift takes basis index b to b + 1.",
+      "dependencies": "Mathlib diagonal linear maps, left and right multiplication, and conjugate transpose implement Eqs. (3)–(5).",
+      "hypotheses": "Fin n indexes both matrix axes and the positive dimension gives cyclic addition modulo n.",
+      "nonvacuity": "An admissible n and k give a nonempty matrix index set and a nonempty shift sum.",
+      "quantifiers": "The linear map acts on every complex n by n matrix for each allowed dimension and shift count.",
+      "scope_and_credit": "The target follows the forward basis shift of Eq. (5) in the conjugation of Eq. (3) and uses the projection of Eq. (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates of v give zero entries in the multiplier, as in the source formula.",
+      "clause": "hadamard-projector",
+      "conclusion": "The linear map formed by entrywise multiplication is the map subtracted from tau.",
+      "definitions": "The outer product gives entry v_i times the conjugate of v_j, which multiplies X_ij in the Hadamard product.",
+      "dependencies": "Matrix.vecMulVec, pointwise star and Matrix.hadamard implement the entrywise formula.",
+      "hypotheses": "The normalized Fourier combination has norm one, so vv* is the rank-one orthogonal projector in Eq. (6).",
+      "nonvacuity": "A normalized Fourier combination exists in the source domain and defines a nonzero projector.",
+      "quantifiers": "For fixed v, the same multiplier acts entry by entry on each input matrix X.",
+      "scope_and_credit": "Eq. (6) assigns rank one to the projector vv*. The associated linear map multiplies matrices entrywise by that projector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The phase is one at index zero, and the positive dimension gives a nonzero normalization factor.",
+      "clause": "normalized-fourier-vectors",
+      "conclusion": "The target uses these normalized coordinates in the linear combination of the two modes.",
+      "definitions": "Substituting omega = exp(2πi/n) into omega raised to nrj/3 gives exp(2πirj/3), divided by √n in the normalized vector.",
+      "dependencies": "Mathlib complex exponential and the real square root coerced to the complex field encode the formula.",
+      "hypotheses": "The gcd condition makes n a positive multiple of three. This case uses the two modes indexed by r = 1 and r = 2.",
+      "nonvacuity": "At n = 6 the two modes are defined and have distinct phases, giving orthogonal unit vectors.",
+      "quantifiers": "For each allowed dimension, the two basis vectors have a coordinate for every j in Fin n.",
+      "scope_and_credit": "Eqs. (7), (10) and (11) supply the source phase and normalization conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equator requires each modulus to be one over √2, excluding zero coefficients and admitting equal coefficients.",
+      "clause": "equal-modulus-coefficients",
+      "conclusion": "The proposed maximum is asserted at the vector arising from each allowed pair of coefficients.",
+      "definitions": "The vector v is the componentwise linear combination of the first two normalized Fourier modes.",
+      "dependencies": "Complex norms are real and the modes are selected as vr n 1 and vr n 2.",
+      "hypotheses": "The squared complex moduli sum to one and the individual moduli are equal.",
+      "nonvacuity": "Taking both coefficients equal to 1/√2 in the complex field satisfies the hypotheses.",
+      "quantifiers": "The quantifier covers every ordered complex coefficient pair, including all relative phases.",
+      "scope_and_credit": "The authors gave this branch in Eq. (13) and repeated it as Eq. (36). The pole equation has its own hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes singular positive semidefinite matrices and zero.",
+      "clause": "positivity-preserves-psd",
+      "conclusion": "For the same input, its image under the specified map must belong to the cone.",
+      "definitions": "Matrix.PosSemidef describes membership in the positive semidefinite cone of the complex matrix algebra.",
+      "dependencies": "Mathlib supplies Matrix.PosSemidef and the complex order used by the matrix cone.",
+      "hypotheses": "The implication assumes cone membership for an input quantified over the full matrix algebra.",
+      "nonvacuity": "The identity matrix is a positive semidefinite input at every admissible dimension.",
+      "quantifiers": "Every positive semidefinite input of the given dimension must have a positive semidefinite output.",
+      "scope_and_credit": "The paper defines cone preservation at the start of §I, fixed text lines 19–21, and applies it to Eq. (8).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included when the original map is positive, and the proposed endpoint must itself preserve positivity.",
+      "clause": "greatest-admissible-parameter",
+      "conclusion": "IsGreatest requires the proposed λ to belong to this set and bound every element from above.",
+      "definitions": "The admissible set contains the nonnegative scalars whose difference map preserves the cone.",
+      "dependencies": "The comparison is over real scalars, with coercion to complex only for scaling the map.",
+      "hypotheses": "The conditions are l ≥ 0 as after Eq. (8) and positivity of the difference map.",
+      "nonvacuity": "The positivity of tau in the source family supplies the admissible parameter zero.",
+      "quantifiers": "For each allowed vector, comparison ranges over all real parameters for which the subtraction is admissible.",
+      "scope_and_credit": "Section I defines the largest allowable subtraction on fixed text lines 103–104, before the bound for gcd two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since 1 ≤ k < n, the denominator exceeds n/3 and is positive. The gcd-three domain starts at dimension six.",
+      "clause": "equator-threshold",
+      "conclusion": "The equality requires the displayed parameter to be admissible and to bound the entire admissible set from above.",
+      "definitions": "The expression is n minus k plus a real quotient with numerator n minus three and denominator n minus two thirds of k.",
+      "dependencies": "Casts to real numbers precede subtraction and division. Natural-number divisibility controls the input range.",
+      "hypotheses": "The index bounds, gcd condition, normalization and equal-modulus condition all apply.",
+      "nonvacuity": "At n = 6 and k = 3 the displayed expression is 15/4, yielding a substantive test.",
+      "quantifiers": "The same function of n and k is asserted for every normalized equal-modulus pair.",
+      "scope_and_credit": "The equality is Conjecture 2, Eq. (13), and reappears in Eq. (36). The pinned result refutes the universal equality through inadmissibility in one instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "18c8392c6f3d2c48796d36d02656acb55671b48371292b4fd935121d52ebe070",
+  "repository": "lean4human/L4H-20261209-230916-3216-BeraSarbickiChruscinskiGcdThreeEquator",
+  "reviewer_operation": "site-review-L4MGPmHm1iCCefnQxW0Z-dWgCjelLFZ6rThLKzn3jiE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 3 of the frozen README states the equal-modulus question, and its English and Chinese statement and assumptions match the decoded accepted fields. The domain and map are given in arXiv:2309.09621v1, Eqs. (3)–(5). Eq. (6) defines the Hadamard multiplier, Eq. (8) and the following text require a nonnegative subtraction, and §I defines positivity and the greatest admissible value. Eqs. (7), (10) and (11) fix the phases and normalization. The quantifiers and equality in Conjecture 2, Eq. (13), reappear in §III, Eq. (36). Each clause quotes the revised README verbatim and identifies its exact Lean fragment. The authors posed the equality. The pinned TrureTuring result refutes it by disproving admissibility at the proposed value for one permitted coefficient pair.",
+  "source_digest": "958b0de829cfb4d03aec8e649f1eab448791140816641804a0f5a093fdd4c553",
+  "target_id": "proposition"
+}

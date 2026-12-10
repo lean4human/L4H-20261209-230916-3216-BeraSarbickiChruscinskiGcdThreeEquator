@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here \\(n\\) and \\(k\\) are natural numbers with \\(1\\le k<n\\) and \\(\\gcd(n,k)=3\\).",
+      "id": "natural-dimensions-and-gcd",
+      "lean_fragment": "∀ (n k : ℕ) [NeZero n], 1 ≤ k → k < n → Nat.gcd n k = 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\tau_{n,k}\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})\\) be the positive map of Eqs. (3)–(5).",
+      "id": "diagonal-projection-and-cyclic-shift",
+      "lean_fragment": "noncomputable def tau (n k : ℕ) [NeZero n] : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ :=\n  ((n : ℂ) - k) • ((Matrix.diagonalLinearMap (Fin n) ℂ ℂ) ∘ₗ\n    (Matrix.diagLinearMap (Fin n) ℂ ℂ)) +\n    (∑ i ∈ Finset.Icc 1 k, ((Matrix.diagonalLinearMap (Fin n) ℂ ℂ) ∘ₗ\n      (Matrix.diagLinearMap (Fin n) ℂ ℂ)) ∘ₗ ((LinearMap.mulLeft ℂ ((Matrix.of fun a b : Fin n => if a = b + 1 then 1 else 0) ^ i)) ∘ₗ\n    (LinearMap.mulRight ℂ (((Matrix.of fun a b : Fin n => if a = b + 1 then 1 else 0) ^ i)ᴴ)))) - LinearMap.id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(H_v(X)=(vv^*)\\circ X\\) be the Hadamard multiplier with the rank-one projector \\(vv^*\\) in Eq. (6).",
+      "id": "hadamard-projector",
+      "lean_fragment": "toFun X := (Matrix.vecMulVec v (star v)) ⊙ X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the normalized Fourier vectors \\(v_1\\) and \\(v_2\\) of Eqs. (10)–(11)",
+      "id": "normalized-fourier-vectors",
+      "lean_fragment": "Complex.exp (2 * Real.pi * Complex.I * r * ((j : ℕ) : ℂ) / 3) / Real.sqrt n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every \\(\\alpha,\\beta\\in\\mathbb{C}\\) with \\(|\\alpha|^2+|\\beta|^2=1\\) and \\(|\\alpha|=|\\beta|\\), let \\(v=\\alpha v_1+\\beta v_2\\), with the Fourier vectors \\(v_1,v_2\\) given by Eqs. (10)–(11).",
+      "id": "equal-modulus-coefficients",
+      "lean_fragment": "∀ α β : ℂ, ‖α‖ ^ 2 + ‖β‖ ^ 2 = 1 → ‖α‖ = ‖β‖ →\n      IsLambdaMax n k (fun j => α * vr n 1 j + β * vr n 2 j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positivity means preservation of positive semidefinite matrices.",
+      "id": "positivity-preserves-psd",
+      "lean_fragment": "∀ X, X.PosSemidef → (f X).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\lambda_v^{\\max}\\) be the greatest nonnegative \\(\\lambda\\) for which \\(\\tau_{n,k}-\\lambda H_v\\) is positive.",
+      "id": "greatest-admissible-parameter",
+      "lean_fragment": "IsGreatest {l : ℝ | 0 ≤ l ∧ mapIsPositive (tau n k - (l : ℂ) • hadamardMap n v)} lam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lambda_v^{\\max}=n-k+\\frac{n-3}{n-\\frac{2}{3}k}\n$$",
+      "id": "equator-threshold",
+      "lean_fragment": "IsLambdaMax n k (fun j => α * vr n 1 j + β * vr n 2 j)\n        ((n : ℝ) - k + ((n : ℝ) - 3) / ((n : ℝ) - 2 / 3 * k))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ae5c6775f174d5f818d5126245f01d494bcb55f",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the proposed positivity threshold holds for every normalized equal-modulus combination of the two Fourier modes in the gcd-three case. The greatest-element predicate asks for both attainment and maximality.",
+      "credit": "Anindita Bera, Gniewomir Sarbicki and Dariusz Chruściński posed the equality in arXiv:2309.09621v1, Conjecture 2, Eq. (13). TrureTuring’s pinned theorem result supplies the later formal refutation.",
+      "motivation": "The authors study how much of a completely positive Hadamard multiplier can be subtracted from a cyclic positive matrix map while preserving positivity.",
+      "statement": "Let \\(\\tau_{n,k}\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})\\) be the positive map of Eqs. (3)–(5). Let \\(H_v(X)=(vv^*)\\circ X\\) be the Hadamard multiplier with the rank-one projector \\(vv^*\\) in Eq. (6). Let \\(\\lambda_v^{\\max}\\) be the greatest nonnegative \\(\\lambda\\) for which \\(\\tau_{n,k}-\\lambda H_v\\) is positive.\n\nFor every \\(1\\le k<n\\) with \\(\\gcd(n,k)=3\\) and every \\(\\alpha,\\beta\\in\\mathbb{C}\\) with \\(|\\alpha|^2+|\\beta|^2=1\\) and \\(|\\alpha|=|\\beta|\\), let \\(v=\\alpha v_1+\\beta v_2\\), with the Fourier vectors \\(v_1,v_2\\) given by Eqs. (10)–(11). Does the following equality always hold?\n\n$$\n\\lambda_v^{\\max}=n-k+\\frac{n-3}{n-\\frac{2}{3}k}\n$$",
+      "title": "Bera–Sarbicki–Chruściński Conjecture 2, Eq. (13), on the gcd-three equator threshold"
+    },
+    "zh": {
+      "contribution": "该命题询问最大公因数为三时，猜想的正性阈值是否对两个归一化 Fourier 向量的所有等模系数组合成立。Lean 的最大元谓词同时表达阈值可行与全局上界。",
+      "credit": "Anindita Bera、Gniewomir Sarbicki 和 Dariusz Chruściński 在 arXiv:2309.09621v1 猜想 2 式 (13) 提出这个等式。后续形式化否证来自 TrureTuring 固定声明 result。",
+      "motivation": "作者研究循环矩阵正映射减去完全正的 Hadamard 乘子之后仍能保持正性的最大扣减量。",
+      "statement": "令 \\(\\tau_{n,k}\\colon M_n(\\mathbb{C})\\to M_n(\\mathbb{C})\\) 为式 (3)–(5) 定义的正映射，令 \\(H_v(X)=(vv^*)\\circ X\\) 为式 (6) 中以秩一投影 \\(vv^*\\) 作逐项乘积的 Hadamard 映射。令 \\(\\lambda_v^{\\max}\\) 为使 \\(\\tau_{n,k}-\\lambda H_v\\) 保持正性的最大非负参数 \\(\\lambda\\)。\n\n对所有满足 \\(1\\le k<n\\) 与 \\(\\gcd(n,k)=3\\) 的 \\(n,k\\)，以及所有满足 \\(|\\alpha|^2+|\\beta|^2=1\\) 与 \\(|\\alpha|=|\\beta|\\) 的复系数 \\(\\alpha,\\beta\\)，令 \\(v=\\alpha v_1+\\beta v_2\\)，其中 Fourier 向量 \\(v_1,v_2\\) 由式 (10)–(11) 给出。下式是否总成立？\n\n$$\n\\lambda_v^{\\max}=n-k+\\frac{n-3}{n-\\frac{2}{3}k}\n$$",
+      "title": "Bera–Sarbicki–Chruściński 关于 gcd=3 赤道阈值的猜想 2（式 (13)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230916-3216-BeraSarbickiChruscinskiGcdThreeEquator",
+  "review_scope": {
+    "boundary_cases": "The hypotheses force positive dimension, nonzero coefficients and a positive denominator. Positivity of tau gives the admissible parameter zero.",
+    "correspondence": {
+      "conclusion": "The claim is that the real expression in Eq. (13) belongs to the admissible set and bounds it from above.",
+      "correspondence": "The quantifiers, hypotheses and real threshold in wishpool_target_prop match the universal equality in the frozen original statement and the paper.",
+      "definitions": "The target uses the shift of Eq. (5), diagonal projection of Eq. (4), Hadamard product of Eq. (6), and normalized Fourier vectors of Eqs. (10)–(11).",
+      "hypotheses": "The natural indices satisfy 1 ≤ k < n and gcd(n,k) = 3. Both complex coefficients satisfy the normalization and equal-modulus conditions.",
+      "reviewer": "site-review-L4MGPmHm1iCCefnQxW0Z-dWgCjelLFZ6rThLKzn3jiE",
+      "scope": "The target covers Eq. (13) and its repeat Eq. (36). The interval assertion and pole formula have separate coordinates in both conjectures.",
+      "source_statement": "The frozen README reproduces the equal-modulus branch of Conjecture 2, Eq. (13), with the definitions in Section I of arXiv:2309.09621v1."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines its maps, cone-preservation predicate and greatest-element predicate locally.",
+    "domains": "Natural dimensions and shift counts index complex square matrices, normalized complex coefficient pairs and a real optimization variable.",
+    "nonvacuity": "The family includes n = 6, k = 3 and alpha = beta = 1/√2. The asserted parameter in that instance is 15/4.",
+    "preparer": "site-publication-4ae5c6775f174d5f818d5126245f01d494bcb55f",
+    "reviewer": "site-review-L4MGPmHm1iCCefnQxW0Z-dWgCjelLFZ6rThLKzn3jiE",
+    "source_sha256": "958b0de829cfb4d03aec8e649f1eab448791140816641804a0f5a093fdd4c553",
+    "target_digest": "255c45365bb0d58df46269838c2ad1425ee2db8e68cf5a9913f65f135bea2902"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anindita Bera",
+      "Gniewomir Sarbicki",
+      "Dariusz Chruściński"
+    ],
+    "locator": "arXiv:2309.09621v1, Conjecture 2, Eq. (13), fixed paper text lines 126–153.",
+    "path": "README.md",
+    "prior_credit": "The original authors pose the formula as the equal-modulus branch of Conjecture 2. The fixed TrureTuring declaration at revision b253d330cf4d798996da941c53ba792e34f46e40 refutes the universal assertion with the exact n=6, k=3 witness in result.",
+    "revision": "4ae5c6775f174d5f818d5126245f01d494bcb55f",
+    "sha256": "958b0de829cfb4d03aec8e649f1eab448791140816641804a0f5a093fdd4c553"
+  },
+  "source_digest": "958b0de829cfb4d03aec8e649f1eab448791140816641804a0f5a093fdd4c553",
+  "sources": {
+    "README.md": {
+      "sha256": "958b0de829cfb4d03aec8e649f1eab448791140816641804a0f5a093fdd4c553"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\nnoncomputable def tau (n k : ℕ) [NeZero n] : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ :=\n  ((n : ℂ) - k) • ((Matrix.diagonalLinearMap (Fin n) ℂ ℂ) ∘ₗ\n    (Matrix.diagLinearMap (Fin n) ℂ ℂ)) +\n    (∑ i ∈ Finset.Icc 1 k, ((Matrix.diagonalLinearMap (Fin n) ℂ ℂ) ∘ₗ\n      (Matrix.diagLinearMap (Fin n) ℂ ℂ)) ∘ₗ ((LinearMap.mulLeft ℂ ((Matrix.of fun a b : Fin n => if a = b + 1 then 1 else 0) ^ i)) ∘ₗ\n    (LinearMap.mulRight ℂ (((Matrix.of fun a b : Fin n => if a = b + 1 then 1 else 0) ^ i)ᴴ)))) - LinearMap.id\n\nnoncomputable def hadamardMap (n : ℕ) (v : Fin n → ℂ) :\n    Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ where\n  toFun X := (Matrix.vecMulVec v (star v)) ⊙ X\n  map_add' X Y := by\n    ext i j\n    simp [Matrix.hadamard, mul_add]\n  map_smul' c X := by\n    ext i j\n    simp [Matrix.hadamard]\n    ring\n\nnoncomputable def vr (n r : ℕ) (j : Fin n) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I * r * ((j : ℕ) : ℂ) / 3) / Real.sqrt n\n\ndef mapIsPositive {n : ℕ}\n    (f : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∀ X, X.PosSemidef → (f X).PosSemidef\n\ndef IsLambdaMax (n k : ℕ) [NeZero n] (v : Fin n → ℂ) (lam : ℝ) : Prop :=\n  IsGreatest {l : ℝ | 0 ≤ l ∧ mapIsPositive (tau n k - (l : ℂ) • hadamardMap n v)} lam\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) [NeZero n], 1 ≤ k → k < n → Nat.gcd n k = 3 →\n    ∀ α β : ℂ, ‖α‖ ^ 2 + ‖β‖ ^ 2 = 1 → ‖α‖ = ‖β‖ →\n      IsLambdaMax n k (fun j => α * vr n 1 j + β * vr n 2 j)\n        ((n : ℝ) - k + ((n : ℝ) - 3) / ((n : ℝ) - 2 / 3 * k))\n",
+    "state": "preparing",
+    "target_digest": "255c45365bb0d58df46269838c2ad1425ee2db8e68cf5a9913f65f135bea2902"
+  },
+  "target_id": "proposition"
+}
